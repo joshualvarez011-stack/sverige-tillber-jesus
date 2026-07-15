@@ -163,7 +163,3 @@ router.post("/create-checkout-session", async (req, res) => {
 app.use(router);
 
 export const handler = serverless(app);
-
-
-
-Fix routing in the API function
