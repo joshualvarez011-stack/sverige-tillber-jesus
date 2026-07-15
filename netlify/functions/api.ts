@@ -54,17 +54,26 @@ app.use(express.json());
 
 const router = express.Router();
 
+/* ==========================================================
+   VIKTIGT: Netlify skickar den URSPRUNGLIGA request-sökvägen
+   (t.ex. "/api/products") till funktionen — INTE den omskrivna
+   destinationen från netlify.toml ("/.netlify/functions/api/products").
+   Routerna nedan matchar därför de riktiga frontend-sökvägarna
+   direkt, och routern monteras på roten ("/"), inte på ett
+   /.netlify/functions/api-prefix.
+   ========================================================== */
+
 /* ---------- Hälsokoll ---------- */
-router.get("/health", (_req, res) => {
+router.get("/api/health", (_req, res) => {
   res.json({ ok: true, products: PRODUCTS.length });
 });
 
 /* ---------- Produktkatalog ---------- */
-router.get("/products", (_req, res) => {
+router.get("/api/products", (_req, res) => {
   res.json({ currency: CURRENCY, products: PRODUCTS });
 });
 
-router.get("/products/:slug", (req, res) => {
+router.get("/api/products/:slug", (req, res) => {
   const product = findProduct(req.params.slug);
   if (!product) {
     res.status(404).json({ error: "Produkten hittades inte" });
@@ -149,7 +158,12 @@ router.post("/create-checkout-session", async (req, res) => {
   }
 });
 
-/* Montera routern på funktionens bas-sökväg */
-app.use("/.netlify/functions/api", router);
+/* Montera routern på roten — se kommentaren ovanför router-definitionen
+   för varför INTE ett /.netlify/functions/api-prefix används här. */
+app.use(router);
 
 export const handler = serverless(app);
+
+
+
+Fix routing in the API function
