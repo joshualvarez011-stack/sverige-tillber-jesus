@@ -1,0 +1,85 @@
+{
+  "currency": "sek",
+  "products": [
+    {
+      "slug": "stj-t-shirt",
+      "name": "STJ T-shirt",
+      "price": 299,
+      "image": "/tshirt.webp",
+      "shortDescription": "Benvit t-shirt i tung bomull med logotypen tryckt på vänster bröst.",
+      "description": "En klassisk t-shirt i tung, benvit bomull med Sverige Tillber Jesus-logotypen tryckt på vänster bröst. Oversized passform med rejäl ribbstickad halsmudd — gjord för att bäras ofta, tvättas ofta och hålla länge.",
+      "details": [
+        "100% bomull, 240 g/m²",
+        "Oversized passform — ta din vanliga storlek",
+        "Logotyp tryckt på vänster bröst",
+        "Maskintvätt 30°"
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "badge": "Bästsäljare"
+    },
+    {
+      "slug": "stj-sweatshirt",
+      "name": "STJ Sweatshirt",
+      "price": 499,
+      "image": "/sweatshirt.webp",
+      "shortDescription": "Benvit sweatshirt med stor logotyp över bröstet och borstad insida.",
+      "description": "Vår crewneck-sweatshirt i benvit, tung trikå med Sverige Tillber Jesus-logotypen stort tryckt över bröstet. Borstad insida, ribbade muddar och en passform som sitter lika bra i Kungsträdgården som hemma i soffan.",
+      "details": [
+        "80% bomull / 20% polyester, 350 g/m²",
+        "Borstad insida",
+        "Stor logotyp tryckt över bröstet",
+        "Ribbade muddar i hals, ärm och nederkant"
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "badge": null
+    },
+    {
+      "slug": "stj-hoodie",
+      "name": "STJ Hoodie",
+      "price": 549,
+      "image": "/hoodie.webp",
+      "shortDescription": "Benvit hoodie med dubbel huva, känguruficka och logotyp på bröstet.",
+      "description": "En tung, benvit hoodie med Sverige Tillber Jesus-logotypen tryckt på vänster bröst. Dubbel huva utan dragsko, rymlig känguruficka och borstad insida — byggd för tidiga morgnar, sena kvällar och nio timmar lovsång.",
+      "details": [
+        "80% bomull / 20% polyester, 400 g/m²",
+        "Dubbel huva, ren design utan dragsko",
+        "Känguruficka",
+        "Logotyp tryckt på vänster bröst"
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "badge": null
+    },
+    {
+      "slug": "stj-keps",
+      "name": "STJ Keps",
+      "price": 249,
+      "image": "/keps.webp",
+      "shortDescription": "Svart 5-panelkeps med vit logotyp fram.",
+      "description": "Svart keps i borstad twill med Sverige Tillber Jesus-logotypen tryckt i vitt på fronten. Justerbart spänne bak — en storlek som passar de flesta.",
+      "details": [
+        "100% bomullstwill",
+        "Vit logotyp tryckt fram",
+        "Justerbart spänne bak",
+        "One size"
+      ],
+      "sizes": null,
+      "badge": null
+    },
+    {
+      "slug": "stj-tygkasse",
+      "name": "STJ Tygkasse",
+      "price": 149,
+      "image": "/tote.webp",
+      "shortDescription": "Naturvit canvaskasse med stor logotyp och långa handtag.",
+      "description": "Rymlig tygkasse i naturvit, kraftig canvas med Sverige Tillber Jesus-logotypen stort tryckt på ena sidan. Långa handtag som sitter skönt över axeln — perfekt till Bibeln, vattenflaskan och allt annat du släpar med dig den 8:e augusti.",
+      "details": [
+        "Kraftig bomullscanvas, 340 g/m²",
+        "Stor logotyp tryckt på ena sidan",
+        "Långa handtag för axelbruk",
+        "Rymmer ca 10 liter"
+      ],
+      "sizes": null,
+      "badge": null
+    }
+  ]
+}

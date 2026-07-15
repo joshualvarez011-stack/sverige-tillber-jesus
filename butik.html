@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butik — Sverige Tillber Jesus</title>
+  <meta name="description" content="Officiell merch från Sverige Tillber Jesus. Varje krona går till att göra dagen i Kungsträdgården möjlig." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-primary-text: #000000;
+      --color-divider: #000000;
+      --font-stack: 'Montserrat', 'Inter', Arial, sans-serif;
+      --color-brand: #000000;
+      --font-display: 'Montserrat', Arial, sans-serif;
+      --header-inset: 32px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-stack);
+      background: var(--color-bg);
+      color: var(--color-primary-text);
+      -webkit-font-smoothing: antialiased;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; }
+
+    /* ============ HEADER (samma som startsidan) ============ */
+    .site-header {
+      position: fixed;
+      top: var(--header-inset);
+      left: var(--header-inset);
+      right: var(--header-inset);
+      height: 30px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-link { display: block; height: 34px; }
+    .logo-link img { height: 100%; width: auto; filter: brightness(0); transition: opacity .25s; }
+    .header-nav { display: flex; align-items: center; gap: 194px; }
+    .nav-links { display: flex; align-items: center; gap: 40px; }
+    .nav-link, .bag-button {
+      font-size: 15px; font-weight: 700; letter-spacing: .02em;
+      text-transform: uppercase; color: var(--color-brand);
+      background: none; border: none; transition: opacity .25s;
+    }
+    .nav-link[aria-current="page"] { border-bottom: 1px solid var(--color-brand); padding-bottom: 2px; }
+    .cart-menu-group { display: flex; align-items: center; gap: 50px; }
+    .hamburger { background: none; border: none; display: flex; flex-direction: column; gap: 5px; padding: 4px 0; transition: opacity .25s; }
+    .hamburger span { display: block; width: 30px; height: 2.2px; background: var(--color-brand); }
+    .logo-link:hover img, .nav-link:hover, .bag-button:hover, .hamburger:hover { opacity: .7; }
+
+    /* Header får vit botten på butikssidan så den läses över gridet */
+    .header-backdrop {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: calc(var(--header-inset) * 2 + 30px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 99;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    /* ============ INNEHÅLL ============ */
+    .site-main { position: relative; z-index: 10; background: var(--color-bg); }
+
+    .shop-hero {
+      padding: calc(var(--header-inset) * 2 + 30px + 64px) 48px 48px;
+    }
+    .shop-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 110px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .shop-subtitle {
+      margin-top: 20px;
+      font-size: 17px;
+      max-width: 520px;
+      line-height: 1.4;
+    }
+
+    /* Grid med 1px-linjer i samma anda som karusellen */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--color-divider);
+    }
+    .grid-card {
+      border-right: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--color-divider);
+      padding: clamp(32px, 5vh, 56px) 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      position: relative;
+      background: var(--color-bg);
+    }
+    .grid-card:nth-child(3n) { border-right: none; }
+    .grid-card .card-image {
+      height: clamp(280px, 34vh, 360px);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .grid-card .card-image img {
+      height: 100%;
+      object-fit: contain;
+      transition: transform .5s cubic-bezier(.2, .6, .2, 1);
+    }
+    .grid-card:hover .card-image img { transform: scale(1.05); }
+    .card-badge {
+      position: absolute;
+      top: 20px; left: 20px;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: .08em; text-transform: uppercase;
+      border: 1px solid var(--color-divider);
+      border-radius: 100px;
+      padding: 5px 12px;
+    }
+    .card-name { font-size: 18px; font-weight: 400; letter-spacing: -.2px; }
+    .card-price { font-size: 16px; font-weight: 500; opacity: .6; }
+    .card-actions { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 100px;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 12px 24px;
+      transition: opacity .25s, background .25s, color .25s;
+      border: 1px solid var(--color-divider);
+      background: var(--color-bg);
+      color: var(--color-primary-text);
+    }
+    .btn:hover { background: #000; color: #fff; }
+    .btn-solid { background: #000; color: #fff; }
+    .btn-solid:hover { opacity: .75; background: #000; color: #fff; }
+    .btn[disabled] { opacity: .4; pointer-events: none; }
+
+    .grid-status {
+      grid-column: 1 / -1;
+      padding: 64px 48px;
+      text-align: center;
+      font-size: 16px;
+      opacity: .6;
+    }
+
+    /* ============ KUNDVAGN (drawer) ============ */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+      z-index: 200;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--color-bg);
+      border-left: 1px solid var(--color-divider);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.3, .7, .2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .cart-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; }
+    .cart-close {
+      background: none; border: none; font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+      transition: opacity .25s;
+    }
+    .cart-close:hover { opacity: .6; }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 8px 28px; }
+    .cart-empty { padding: 48px 0; text-align: center; font-size: 15px; opacity: .6; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+    .cart-item img { width: 72px; height: 72px; object-fit: contain; }
+    .cart-item-name { font-size: 15px; font-weight: 700; }
+    .cart-item-meta { font-size: 13px; opacity: .6; margin-top: 2px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--color-divider); background: none;
+      font-size: 14px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s;
+    }
+    .qty-btn:hover { background: #000; color: #fff; }
+    .cart-item-remove {
+      background: none; border: none; font-size: 12px;
+      text-transform: uppercase; letter-spacing: .04em;
+      opacity: .5; transition: opacity .2s;
+      justify-self: end;
+    }
+    .cart-item-remove:hover { opacity: 1; }
+    .cart-item-price { font-size: 14px; font-weight: 500; justify-self: end; }
+
+    .cart-footer { padding: 28px; border-top: 1px solid var(--color-divider); }
+    .cart-total-row {
+      display: flex; justify-content: space-between;
+      font-size: 16px; font-weight: 500; margin-bottom: 18px;
+    }
+    .cart-checkout {
+      width: 100%;
+      border: none; border-radius: 100px;
+      background: #000; color: #fff;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 16px;
+      transition: opacity .25s;
+    }
+    .cart-checkout:hover { opacity: .75; }
+    .cart-checkout[disabled] { opacity: .4; pointer-events: none; }
+    .cart-error { margin-top: 12px; font-size: 13px; color: #A3111E; display: none; }
+    .cart-error.visible { display: block; }
+
+    /* ============ FOOTER (fast avslöjning) ============ */
+    .footer-spacer { pointer-events: none; }
+    .site-footer {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      z-index: 1; background: var(--color-bg);
+      display: grid; grid-template-columns: 1.2fr 1fr 1.5fr;
+      gap: 48px; padding: 80px 48px;
+    }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-signin {
+      font-size: 15px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .04em; margin-bottom: 48px; align-self: flex-start;
+      border-bottom: 1px solid var(--color-divider); padding-bottom: 2px;
+      transition: opacity .25s;
+    }
+    .footer-signin:hover { opacity: .6; }
+    .footer-credits { margin-top: auto; font-size: 13px; line-height: 1.7; opacity: .75; }
+    .footer-links { display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+    .footer-links a { align-self: flex-start; transition: opacity .25s; }
+    .footer-links a:hover { opacity: .6; }
+    .footer-newsletter-header { font-family: var(--font-display); font-size: 28px; margin-bottom: 16px; }
+    .footer-newsletter-description { font-size: 15px; line-height: 1.5; margin-bottom: 28px; max-width: 360px; }
+    .newsletter-form {
+      display: flex; align-items: center;
+      border: 1px solid var(--color-divider); border-radius: 100px;
+      padding: 4px 4px 4px 20px; max-width: 420px;
+    }
+    .newsletter-form input {
+      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      font-family: var(--font-stack); font-size: 14px; padding: 10px 0;
+    }
+    .newsletter-form button {
+      border: none; background: #000; color: #fff;
+      font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      border-radius: 100px; padding: 12px 24px; transition: opacity .25s; flex-shrink: 0;
+    }
+    .newsletter-form button:hover { opacity: .75; }
+
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+
+    /* ============ RESPONSIVT ============ */
+    @media (max-width: 1199px) and (min-width: 769px) {
+      :root { --header-inset: 24px; }
+      .header-nav { gap: 80px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-card:nth-child(3n) { border-right: 1px solid var(--color-divider); }
+      .grid-card:nth-child(2n) { border-right: none; }
+      .site-footer { gap: 32px; padding: 64px 32px; }
+    }
+    @media (max-width: 768px) {
+      :root { --header-inset: 16px; }
+      .header-nav { gap: 24px; }
+      .nav-links { gap: 20px; }
+      .cart-menu-group { gap: 20px; }
+      .nav-link, .bag-button { font-size: 13px; }
+      .hamburger { display: none; }
+      .logo-link { height: 28px; }
+      .shop-hero { padding-left: 24px; padding-right: 24px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .grid-card { border-right: none !important; }
+      .site-footer { grid-template-columns: 1fr; gap: 56px; padding: 64px 24px 48px; }
+      .footer-credits { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <a href="/" class="logo-link" aria-label="Sverige Tillber Jesus — startsida">
+      <img src="/stj-logo.png" alt="Sverige Tillber Jesus" />
+    </a>
+    <nav class="header-nav" aria-label="Huvudmeny">
+      <div class="nav-links">
+        <a href="/butik.html" class="nav-link" aria-current="page">Butik</a>
+        <a href="/#om-oss" class="nav-link">Om oss</a>
+      </div>
+      <div class="cart-menu-group">
+        <button class="hamburger" type="button" aria-label="Öppna meny">
+          <span></span><span></span>
+        </button>
+        <button class="bag-button" type="button" data-cart-open>[ Varukorg <span data-cart-count>0</span> ]</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <section class="shop-hero">
+      <h1 class="shop-title">Butik</h1>
+      <p class="shop-subtitle">Officiell merch från Sverige Tillber Jesus. När du bär den sprider du budskapet — och varje krona går till att göra den 8:e augusti möjlig.</p>
+    </section>
+
+    <section class="product-grid" id="product-grid" aria-label="Produkter">
+      <div class="grid-status">Laddar produkter …</div>
+    </section>
+
+    <div class="footer-spacer" id="footer-spacer" aria-hidden="true"></div>
+  </main>
+
+  <!-- Kundvagn -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Varukorg" aria-hidden="true">
+    <div class="cart-header">
+      <h2 class="cart-title">Varukorg</h2>
+      <button class="cart-close" type="button" data-cart-close>Stäng</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Summa</span>
+        <span id="cart-total">0 kr</span>
+      </div>
+      <button class="cart-checkout" id="cart-checkout" type="button">Till kassan</button>
+      <p class="cart-error" id="cart-error"></p>
+    </div>
+  </aside>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-col">
+      <a href="#" class="footer-signin">Logga in</a>
+      <div class="footer-credits">
+        En dag av tillbedjan<br />
+        Sverige Tillber Jesus<br />
+        Kungsträdgården, Stockholm<br />
+        8 augusti 2026 · 13:00–22:00<br />
+        &copy; Sverige Tillber Jesus 2026
+      </div>
+    </div>
+    <div class="footer-col">
+      <nav class="footer-links" aria-label="Sidfot">
+        <a href="https://www.instagram.com/sverigetillberjesus/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.sverigetillberjesus.se/" target="_blank" rel="noopener">Om eventet</a>
+        <a href="#">Returpolicy</a>
+        <a href="#">Integritetspolicy</a>
+        <a href="#">Köpvillkor</a>
+      </nav>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-newsletter-header">Nyhetsbrev</h3>
+      <p class="footer-newsletter-description">Gå med i vår lista. Få nyheter om eventet och nya drops först av alla.</p>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <input type="email" name="email" placeholder="Din e-post" aria-label="E-postadress" required />
+        <button type="submit">Prenumerera</button>
+      </form>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { Cart, formatPrice } from '/src/cart.js';
+    import { loadProducts } from '/src/catalog.js';
+
+    const grid = document.getElementById('product-grid');
+    const cart = new Cart();
+
+    loadProducts()
+      .then((products) => {
+        grid.innerHTML = '';
+        products.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'grid-card';
+          card.innerHTML = `
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+            <a class="card-image" href="/produkt.html?slug=${p.slug}" aria-label="${p.name}">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            </a>
+            <div>
+              <h3 class="card-name"><a href="/produkt.html?slug=${p.slug}">${p.name}</a></h3>
+              <p class="card-price">${formatPrice(p.price)}</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn" href="/produkt.html?slug=${p.slug}">Visa produkt</a>
+              ${p.sizes
+                ? ''
+                : `<button class="btn btn-solid" data-add="${p.slug}" type="button">Lägg i varukorg</button>`}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        // Snabb "lägg i varukorg" för produkter utan storlek
+        grid.querySelectorAll('[data-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = products.find((x) => x.slug === btn.dataset.add);
+            cart.add({ slug: p.slug, name: p.name, price: p.price, image: p.image, size: null }, 1);
+            cart.openDrawer();
+          });
+        });
+      })
+      .catch(() => {
+        grid.innerHTML = '<div class="grid-status">Kunde inte ladda produkterna just nu. Ladda om sidan för att försöka igen.</div>';
+      });
+
+    // Footer-spacer för fasta footern
+    const footer = document.getElementById('site-footer');
+    const spacer = document.getElementById('footer-spacer');
+    function setSpacer() { spacer.style.height = footer.offsetHeight + 'px'; }
+    window.addEventListener('resize', setSpacer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpacer);
+    setSpacer();
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Du är med på listan. Välkommen!');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

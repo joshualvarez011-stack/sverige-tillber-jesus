@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produkt — Sverige Tillber Jesus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-primary-text: #000000;
+      --color-divider: #000000;
+      --font-stack: 'Montserrat', 'Inter', Arial, sans-serif;
+      --color-brand: #000000;
+      --font-display: 'Montserrat', Arial, sans-serif;
+      --header-inset: 32px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-stack);
+      background: var(--color-bg);
+      color: var(--color-primary-text);
+      -webkit-font-smoothing: antialiased;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; }
+
+    /* ============ HEADER ============ */
+    .site-header {
+      position: fixed;
+      top: var(--header-inset);
+      left: var(--header-inset);
+      right: var(--header-inset);
+      height: 30px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-link { display: block; height: 34px; }
+    .logo-link img { height: 100%; width: auto; filter: brightness(0); transition: opacity .25s; }
+    .header-nav { display: flex; align-items: center; gap: 194px; }
+    .nav-links { display: flex; align-items: center; gap: 40px; }
+    .nav-link, .bag-button {
+      font-size: 15px; font-weight: 700; letter-spacing: .02em;
+      text-transform: uppercase; color: var(--color-brand);
+      background: none; border: none; transition: opacity .25s;
+    }
+    .cart-menu-group { display: flex; align-items: center; gap: 50px; }
+    .hamburger { background: none; border: none; display: flex; flex-direction: column; gap: 5px; padding: 4px 0; transition: opacity .25s; }
+    .hamburger span { display: block; width: 30px; height: 2.2px; background: var(--color-brand); }
+    .logo-link:hover img, .nav-link:hover, .bag-button:hover, .hamburger:hover { opacity: .7; }
+
+    .header-backdrop {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: calc(var(--header-inset) * 2 + 30px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 99;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    /* ============ PRODUKTLAYOUT ============ */
+    .site-main { position: relative; z-index: 10; background: var(--color-bg); }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-height: 100vh;
+      padding-top: calc(var(--header-inset) * 2 + 30px);
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .product-media {
+      border-right: 1px solid var(--color-divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px;
+      position: sticky;
+      top: calc(var(--header-inset) * 2 + 30px);
+      height: calc(100vh - (var(--header-inset) * 2 + 30px));
+    }
+    .product-media img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 64px 96px 64px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 640px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      opacity: .55;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 60px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .product-description {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .option-label {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+
+    .size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .size-btn {
+      min-width: 52px;
+      padding: 12px 16px;
+      border: 1px solid var(--color-divider);
+      border-radius: 100px;
+      background: var(--color-bg);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .size-btn:hover { background: rgba(0,0,0,.06); }
+    .size-btn.selected { background: #000; color: #fff; }
+
+    .qty-row { display: flex; align-items: center; gap: 16px; }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      border: 1px solid var(--color-divider);
+      border-radius: 100px;
+      padding: 10px 18px;
+    }
+    .qty-control button {
+      background: none; border: none;
+      font-size: 18px; line-height: 1;
+      width: 22px; height: 22px;
+    }
+    .qty-control span { font-size: 15px; font-weight: 700; min-width: 20px; text-align: center; }
+
+    .buy-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 100px;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 16px 32px;
+      transition: opacity .25s, background .25s, color .25s;
+      border: 1px solid var(--color-divider);
+      background: var(--color-bg);
+      color: var(--color-primary-text);
+      flex: 1 1 auto;
+    }
+    .btn:hover { background: #000; color: #fff; }
+    .btn-solid { background: #000; color: #fff; }
+    .btn-solid:hover { opacity: .75; background: #000; color: #fff; }
+    .btn[disabled] { opacity: .4; pointer-events: none; }
+
+    .buy-error { font-size: 13px; color: #A3111E; display: none; }
+    .buy-error.visible { display: block; }
+
+    .product-details { border-top: 1px solid var(--color-divider); padding-top: 24px; }
+    .product-details h3 {
+      font-size: 13px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 14px;
+    }
+    .product-details ul { list-style: none; }
+    .product-details li {
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,.1);
+    }
+    .product-details li:last-child { border-bottom: none; }
+
+    .not-found {
+      grid-column: 1 / -1;
+      padding: 30vh 48px;
+      text-align: center;
+    }
+    .not-found h1 { font-family: var(--font-display); font-size: 42px; font-weight: 800; margin-bottom: 16px; }
+    .not-found a { text-decoration: underline; }
+
+    /* ============ KUNDVAGN (drawer) — samma som butiken ============ */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+      z-index: 200;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--color-bg);
+      border-left: 1px solid var(--color-divider);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.3, .7, .2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .cart-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; }
+    .cart-close {
+      background: none; border: none; font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em; transition: opacity .25s;
+    }
+    .cart-close:hover { opacity: .6; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 8px 28px; }
+    .cart-empty { padding: 48px 0; text-align: center; font-size: 15px; opacity: .6; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+    .cart-item img { width: 72px; height: 72px; object-fit: contain; }
+    .cart-item-name { font-size: 15px; font-weight: 700; }
+    .cart-item-meta { font-size: 13px; opacity: .6; margin-top: 2px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--color-divider); background: none;
+      font-size: 14px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s;
+    }
+    .qty-btn:hover { background: #000; color: #fff; }
+    .cart-item-remove {
+      background: none; border: none; font-size: 12px;
+      text-transform: uppercase; letter-spacing: .04em;
+      opacity: .5; transition: opacity .2s; justify-self: end;
+    }
+    .cart-item-remove:hover { opacity: 1; }
+    .cart-item-price { font-size: 14px; font-weight: 500; justify-self: end; }
+    .cart-footer { padding: 28px; border-top: 1px solid var(--color-divider); }
+    .cart-total-row {
+      display: flex; justify-content: space-between;
+      font-size: 16px; font-weight: 500; margin-bottom: 18px;
+    }
+    .cart-checkout {
+      width: 100%; border: none; border-radius: 100px;
+      background: #000; color: #fff;
+      font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      padding: 16px; transition: opacity .25s;
+    }
+    .cart-checkout:hover { opacity: .75; }
+    .cart-checkout[disabled] { opacity: .4; pointer-events: none; }
+    .cart-error { margin-top: 12px; font-size: 13px; color: #A3111E; display: none; }
+    .cart-error.visible { display: block; }
+
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+
+    /* ============ RESPONSIVT ============ */
+    @media (max-width: 1199px) and (min-width: 769px) {
+      :root { --header-inset: 24px; }
+      .header-nav { gap: 80px; }
+      .product-info { padding: 48px; }
+      .product-media { padding: 48px; }
+    }
+    @media (max-width: 768px) {
+      :root { --header-inset: 16px; }
+      .header-nav { gap: 24px; }
+      .nav-links { gap: 20px; }
+      .cart-menu-group { gap: 20px; }
+      .nav-link, .bag-button { font-size: 13px; }
+      .hamburger { display: none; }
+      .logo-link { height: 28px; }
+
+      .product-layout { grid-template-columns: 1fr; }
+      .product-media {
+        position: relative;
+        top: auto;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--color-divider);
+        padding: 40px 24px;
+      }
+      .product-media img { max-height: 46vh; }
+      .product-info { padding: 40px 24px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <a href="/" class="logo-link" aria-label="Sverige Tillber Jesus — startsida">
+      <img src="/stj-logo.png" alt="Sverige Tillber Jesus" />
+    </a>
+    <nav class="header-nav" aria-label="Huvudmeny">
+      <div class="nav-links">
+        <a href="/butik.html" class="nav-link">Butik</a>
+        <a href="/#om-oss" class="nav-link">Om oss</a>
+      </div>
+      <div class="cart-menu-group">
+        <button class="hamburger" type="button" aria-label="Öppna meny">
+          <span></span><span></span>
+        </button>
+        <button class="bag-button" type="button" data-cart-open>[ Varukorg <span data-cart-count>0</span> ]</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="product-layout" id="product-layout">
+      <div class="not-found" id="loading-state">
+        <h1>Laddar …</h1>
+      </div>
+    </div>
+  </main>
+
+  <!-- Kundvagn -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Varukorg" aria-hidden="true">
+    <div class="cart-header">
+      <h2 class="cart-title">Varukorg</h2>
+      <button class="cart-close" type="button" data-cart-close>Stäng</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Summa</span>
+        <span id="cart-total">0 kr</span>
+      </div>
+      <button class="cart-checkout" id="cart-checkout" type="button">Till kassan</button>
+      <p class="cart-error" id="cart-error"></p>
+    </div>
+  </aside>
+
+  <script type="module">
+    import { Cart, formatPrice } from '/src/cart.js';
+    import { loadProduct } from '/src/catalog.js';
+    import { API_BASE } from '/src/config.js';
+
+    const cart = new Cart();
+    const layout = document.getElementById('product-layout');
+
+    // Slug från ?slug=... i första hand (fungerar överallt, även vid
+    // statisk hosting), annars från /produkt/:slug-sökvägen.
+    const params = new URLSearchParams(window.location.search);
+    let slug = params.get('slug') || '';
+    if (!slug) {
+      const segments = window.location.pathname.split('/').filter(Boolean);
+      if (segments[0] === 'produkt' && segments[1]) {
+        slug = decodeURIComponent(segments[1]);
+      }
+    }
+
+    function renderNotFound() {
+      document.title = 'Produkten hittades inte — Sverige Tillber Jesus';
+      layout.innerHTML = `
+        <div class="not-found">
+          <h1>Produkten hittades inte</h1>
+          <p><a href="/butik.html">Tillbaka till butiken</a></p>
+        </div>`;
+    }
+
+    loadProduct(slug)
+      .then((p) => {
+        if (!p) { renderNotFound(); return; }
+
+        document.title = p.name + ' — Sverige Tillber Jesus';
+
+        let selectedSize = null;
+        let quantity = 1;
+
+        layout.innerHTML = `
+          <div class="product-media">
+            <img src="${p.image}" alt="${p.name}" />
+          </div>
+          <div class="product-info">
+            <p class="breadcrumb"><a href="/butik.html">Butik</a> / ${p.name}</p>
+            <h1 class="product-title">${p.name}</h1>
+            <p class="product-price">${formatPrice(p.price)}</p>
+            <p class="product-description">${p.description}</p>
+
+            ${p.sizes ? `
+              <div>
+                <p class="option-label">Storlek</p>
+                <div class="size-options" id="size-options">
+                  ${p.sizes.map((s) => `<button class="size-btn" type="button" data-size="${s}">${s}</button>`).join('')}
+                </div>
+              </div>` : ''}
+
+            <div class="qty-row">
+              <p class="option-label" style="margin:0">Antal</p>
+              <div class="qty-control">
+                <button type="button" id="qty-dec" aria-label="Minska antal">−</button>
+                <span id="qty-value">1</span>
+                <button type="button" id="qty-inc" aria-label="Öka antal">+</button>
+              </div>
+            </div>
+
+            <div class="buy-actions">
+              <button class="btn btn-solid" id="buy-now" type="button">Köp nu</button>
+              <button class="btn" id="add-to-cart" type="button">Lägg i varukorgen</button>
+            </div>
+            <p class="buy-error" id="buy-error"></p>
+
+            <div class="product-details">
+              <h3>Detaljer</h3>
+              <ul>
+                ${p.details.map((d) => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        const buyError = document.getElementById('buy-error');
+        function showError(msg) { buyError.textContent = msg; buyError.classList.add('visible'); }
+        function clearError() { buyError.textContent = ''; buyError.classList.remove('visible'); }
+
+        // Storleksval
+        if (p.sizes) {
+          document.querySelectorAll('#size-options .size-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('#size-options .size-btn').forEach((b) => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              selectedSize = btn.dataset.size;
+              clearError();
+            });
+          });
+        }
+
+        // Antal
+        const qtyValue = document.getElementById('qty-value');
+        document.getElementById('qty-dec').addEventListener('click', () => {
+          quantity = Math.max(1, quantity - 1);
+          qtyValue.textContent = quantity;
+        });
+        document.getElementById('qty-inc').addEventListener('click', () => {
+          quantity = Math.min(10, quantity + 1);
+          qtyValue.textContent = quantity;
+        });
+
+        function validateSize() {
+          if (p.sizes && !selectedSize) {
+            showError('Välj en storlek först.');
+            return false;
+          }
+          return true;
+        }
+
+        // Lägg i varukorgen
+        document.getElementById('add-to-cart').addEventListener('click', () => {
+          if (!validateSize()) return;
+          clearError();
+          cart.add({ slug: p.slug, name: p.name, price: p.price, image: p.image, size: selectedSize }, quantity);
+          cart.openDrawer();
+        });
+
+        // Köp nu — direkt till Stripes kassa med bara denna produkt
+        document.getElementById('buy-now').addEventListener('click', async () => {
+          if (!validateSize()) return;
+          clearError();
+          const btn = document.getElementById('buy-now');
+          btn.disabled = true;
+          btn.textContent = 'Öppnar kassan …';
+          try {
+            const res = await fetch(API_BASE + '/create-checkout-session', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items: [{ slug: p.slug, size: selectedSize, quantity }] }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.url) throw new Error(data.error || 'Kunde inte starta betalningen.');
+            window.location.href = data.url;
+          } catch (err) {
+            showError(err.message || 'Något gick fel. Försök igen.');
+            btn.disabled = false;
+            btn.textContent = 'Köp nu';
+          }
+        });
+      })
+      .catch(() => {
+        layout.innerHTML = `
+          <div class="not-found">
+            <h1>Något gick fel</h1>
+            <p><a href="/butik.html">Tillbaka till butiken</a></p>
+          </div>`;
+      });
+  </script>
+</body>
+</html>

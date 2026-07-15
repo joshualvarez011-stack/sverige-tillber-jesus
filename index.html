@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sverige Tillber Jesus — Officiell Merch</title>
+  <meta name="description" content="Sverige Tillber Jesus — 9 timmar lovsång inför Guds ansikte. Kungsträdgården, Stockholm, 8 augusti 2026. Officiell merch: varje krona gör dagen möjlig." />
+
+  <!-- Google Fonts: Instrument Serif, Inter Tight, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       SVERIGE TILLBER JESUS — Designsystem
+       Svart / vitt, minimalistiskt, med varumärkets egna logotyp
+       ============================================================ */
+    :root {
+      --color-bg: #ffffff;
+      --color-primary-text: #000000;
+      --color-demoted-text: #000000;
+      --color-divider: #000000;
+      --font-stack: 'Montserrat', 'Inter', Arial, sans-serif;
+
+      --color-brand: #000000;
+      --font-display: 'Montserrat', Arial, sans-serif;
+      --header-inset: 32px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    /* Lenis smooth-scroll recommended styles */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      font-family: var(--font-stack);
+      background: var(--color-bg);
+      color: var(--color-primary-text);
+      -webkit-font-smoothing: antialiased;
+      font-weight: 500;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img, video, svg { display: block; }
+
+    /* ============================================================
+       1. FAST HEADER
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: var(--header-inset);
+      left: var(--header-inset);
+      right: var(--header-inset);
+      height: 30px;
+      z-index: 100;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-link { display: block; height: 34px; }
+    /* Logotypfilen är vit text på transparent botten — headern ligger på
+       ljus bakgrund, så vi inverterar den till svart med ett filter. */
+    .logo-link img {
+      height: 100%;
+      width: auto;
+      filter: brightness(0);
+      transition: opacity 0.25s ease;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 194px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-link,
+    .bag-button {
+      font-family: var(--font-stack);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--color-brand);
+      background: none;
+      border: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .cart-menu-group {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hamburger {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px 0;
+      transition: opacity 0.25s ease;
+    }
+    .hamburger span {
+      display: block;
+      width: 30px;
+      height: 2.2px;
+      background: var(--color-brand);
+    }
+
+    .logo-link:hover img,
+    .nav-link:hover,
+    .bag-button:hover,
+    .hamburger:hover { opacity: 0.7; }
+
+    /* ============================================================
+       Huvudinnehållet ligger ovanpå den fasta footern
+       ============================================================ */
+    .site-main {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ============================================================
+       2. MUSFÖLJANDE HERO — 3D-tilt + parallax + reaktiv vinjett
+       ============================================================ */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      background: #000000;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1200px;
+      perspective-origin: 50% 50%;
+    }
+
+    .hero-tilt {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: scale(1.12);
+      will-change: transform;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transform: translateZ(-60px) scale(1.06);
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: -10%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 62vmax at var(--vx, 50%) var(--vy, 50%),
+        rgba(0, 0, 0, 0) 28%,
+        rgba(0, 0, 0, 0.18) 62%,
+        rgba(0, 0, 0, 0.42) 100%
+      );
+    }
+
+    /* Kraftig vit tona i nederkant — täcker webbtexten som är
+       inbränd i videon och ger texten en säker läsyta */
+    .hero-grade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.97) 0%,
+        rgba(255, 255, 255, 0.88) 14%,
+        rgba(255, 255, 255, 0.45) 28%,
+        rgba(255, 255, 255, 0) 46%
+      );
+    }
+
+    .hero-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      z-index: 3;
+      max-width: 860px;
+      padding: 48px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      will-change: transform;
+    }
+
+    /* Logotypen som hero-rubrik — filen är vit på transparent,
+       inverteras till svart ovanpå den vita tonan */
+    .hero-logo {
+      width: min(58vw, 480px);
+      height: auto;
+      filter: brightness(0);
+      opacity: 0;
+      transform: translateY(28px);
+      will-change: transform, opacity;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #000000;
+      opacity: 0;
+    }
+
+    /* UPPTÄCK-knapp — magnetisk + hover-invert */
+    .discover-button {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 100px;
+      padding: 4px 4px 4px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #000000;
+      transition: background 0.3s ease, color 0.3s ease;
+      will-change: transform;
+      opacity: 0;
+    }
+
+    .discover-button .discover-circle {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2e2e2e;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+    .discover-button .discover-circle::before,
+    .discover-button .discover-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: #ffffff;
+      transition: background 0.3s ease;
+    }
+    .discover-button .discover-circle::before {
+      width: 10px;
+      height: 1.6px;
+      transform: translate(-50%, -50%);
+    }
+    .discover-button .discover-circle::after {
+      width: 1.6px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+    }
+
+    .discover-button:hover { background: #000000; color: #ffffff; }
+    .discover-button:hover .discover-circle { background: #ffffff; }
+    .discover-button:hover .discover-circle::before,
+    .discover-button:hover .discover-circle::after { background: #000000; }
+
+    /* ============================================================
+       3. HORISONTELL PRODUKTKARUSELL (5 produkter)
+       ============================================================ */
+    .awards-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--color-divider);
+      z-index: 10;
+    }
+
+    .awards-grid {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .product-card {
+      width: 33.333vw;
+      height: 100%;
+      border-right: 1px solid var(--color-divider);
+      background: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(40px, 8vh, 80px) 48px;
+      gap: clamp(18px, 3vh, 36px);
+      flex-shrink: 0;
+    }
+
+    .product-image {
+      height: clamp(320px, 46vh, 500px);
+      max-width: 85%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image img {
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -0.2px;
+      color: var(--color-primary-text);
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 500;
+      opacity: 0.6;
+      color: var(--color-primary-text);
+    }
+
+    /* Symmetrisk logotyp-avslöjning — expanderar från mitten,
+       svart botten med varumärkets vita logotyp */
+    .video-scaling-wrapper {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      z-index: 5;
+      will-change: width;
+    }
+
+    .reveal-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .reveal-image {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center 52%;
+      will-change: transform;
+    }
+
+    /* Vit platta bakom headern som tonas in när man scrollat förbi
+       hero-sektionen — annars flyter den svarta logotypen ovanpå
+       innehållet (se skärmdump-buggen) */
+    .header-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: calc(var(--header-inset) * 2 + 30px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-divider);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .header-backdrop.visible { opacity: 1; }
+
+    /* ============================================================
+       4. TVÅKOLUMNS STATS & BUDSKAP
+       ============================================================ */
+    .stats-section {
+      position: relative;
+      display: grid;
+      grid-template-columns: 50% 50%;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-divider);
+      z-index: 10;
+    }
+
+    .stats-left {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 48px 96px 48px 48px;
+    }
+
+    .stats-left-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--color-primary-text);
+    }
+
+    .stats-left-image {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .stats-left-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .stats-left-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .stats-left-copy p {
+      font-family: var(--font-stack);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.2px;
+      color: var(--color-primary-text);
+    }
+
+    [data-fade-slide-in] { will-change: transform, opacity; }
+
+    .stats-right {
+      border-left: 1px solid var(--color-divider);
+    }
+
+    .stat-card {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .stat-card:last-child { border-bottom: none; }
+
+    .stat-number-mask {
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .stat-number-stack {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+    .stat-number-stack h1 {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 7vw, 110px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: var(--color-primary-text);
+    }
+
+    .stat-label {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: var(--color-primary-text);
+    }
+
+    .stat-description {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.35;
+      max-width: 420px;
+      color: var(--color-primary-text);
+    }
+
+    .stat-subtext {
+      margin-top: 32px;
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.55;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       5. FOOTER — fast avslöjning
+       ============================================================ */
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1;
+      background: var(--color-bg);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.5fr;
+      gap: 48px;
+      padding: 80px 48px;
+    }
+
+    .footer-spacer {
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .footer-col { display: flex; flex-direction: column; }
+
+    .footer-signin {
+      font-size: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 48px;
+      align-self: flex-start;
+      border-bottom: 1px solid var(--color-divider);
+      padding-bottom: 2px;
+      transition: opacity 0.25s ease;
+    }
+    .footer-signin:hover { opacity: 0.6; }
+
+    .footer-credits {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .footer-links a {
+      align-self: flex-start;
+      transition: opacity 0.25s ease;
+    }
+    .footer-links a:hover { opacity: 0.6; }
+
+    .footer-newsletter-header {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .footer-newsletter-description {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      max-width: 360px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--color-divider);
+      border-radius: 100px;
+      padding: 4px 4px 4px 20px;
+      max-width: 420px;
+      background: var(--color-bg);
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-stack);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-primary-text);
+      padding: 10px 0;
+    }
+    .newsletter-form input::placeholder { color: rgba(0, 0, 0, 0.4); }
+    .newsletter-form button {
+      border: none;
+      background: #000000;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      padding: 12px 24px;
+      transition: opacity 0.25s ease;
+      flex-shrink: 0;
+    }
+    .newsletter-form button:hover { opacity: 0.75; }
+
+    /* ============================================================
+       Tillgänglighet
+       ============================================================ */
+    :focus-visible {
+      outline: 2px solid var(--color-brand);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-tilt, .hero-content, .discover-button { transform: none !important; }
+      .hero-char { transform: none !important; }
+      .discover-button { opacity: 1 !important; }
+    }
+
+    /* ============================================================
+       RESPONSIVT — Surfplatta (769px – 1199px)
+       ============================================================ */
+    @media (max-width: 1199px) and (min-width: 769px) {
+      :root { --header-inset: 24px; }
+
+      .header-nav { gap: 80px; }
+
+      .hero-content { padding: 32px; }
+
+      .product-card {
+        width: 50vw;
+        padding: clamp(32px, 6vh, 56px) 32px;
+      }
+      .product-image { height: clamp(280px, 40vh, 380px); }
+
+      .stats-left { padding: 40px 48px 40px 32px; }
+      .stats-left-copy p { font-size: 20px; }
+      .stat-card { padding: 40px 32px; }
+
+      .site-footer {
+        gap: 32px;
+        padding: 64px 32px;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVT — Mobil (<= 768px)
+       ============================================================ */
+    @media (max-width: 768px) {
+      :root { --header-inset: 16px; }
+
+      .header-nav { gap: 24px; }
+      .nav-links { gap: 20px; }
+      .cart-menu-group { gap: 24px; }
+      .nav-link, .bag-button { font-size: 13px; }
+      .hamburger span { width: 26px; }
+      .logo-link { height: 28px; }
+
+      .hero-content { padding: 24px; padding-bottom: 40px; }
+      .hero-title { letter-spacing: -0.5px; }
+      .hero-tilt { transform: scale(1.06); }
+
+      .product-card {
+        width: 88vw;
+        padding: 24px 16px;
+        gap: 18px;
+      }
+      .product-image { height: clamp(320px, 46vh, 440px); }
+      .product-name { font-size: 16px; }
+      .product-price { font-size: 14px; }
+
+
+      .stats-section {
+        grid-template-columns: 1fr;
+        border-bottom: 1px solid var(--color-divider);
+      }
+      .stats-left {
+        position: relative;
+        height: auto;
+        gap: 40px;
+        padding: 64px 24px 48px;
+        border-bottom: 1px solid var(--color-divider);
+      }
+      .stats-left-image { max-height: 60vh; }
+      .stats-left-copy { gap: 24px; }
+      .stats-left-copy p { font-size: 18px; }
+      .stats-right { border-left: none; }
+      .stat-card {
+        min-height: 70vh;
+        padding: 48px 24px;
+      }
+      .stat-number-stack h1 { font-size: clamp(40px, 11vw, 72px); }
+
+      .site-footer {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        padding: 64px 24px 48px;
+      }
+      .footer-credits { margin-top: 0; }
+      .newsletter-form button { padding: 12px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-backdrop" id="header-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       1. FAST HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <a href="/" class="logo-link" aria-label="Sverige Tillber Jesus — startsida">
+      <img src="/stj-logo.png" alt="Sverige Tillber Jesus" />
+    </a>
+
+    <nav class="header-nav" aria-label="Huvudmeny">
+      <div class="nav-links">
+        <a href="/butik.html" class="nav-link">Butik</a>
+        <a href="#om-oss" class="nav-link">Om oss</a>
+      </div>
+      <div class="cart-menu-group">
+        <button class="hamburger" type="button" aria-label="Öppna meny">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="/butik.html" class="bag-button">[ Varukorg ]</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+
+    <!-- ============================================================
+         2. MUSFÖLJANDE HERO
+         ============================================================ -->
+    <section class="hero-section" id="hero">
+      <div class="hero-stage">
+        <div class="hero-tilt" id="hero-tilt">
+          <video
+            class="hero-video"
+            id="hero-video"
+            src="/hero.mp4"
+            poster="/hero-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            disablepictureinpicture
+            preload="auto"
+          ></video>
+          <div class="hero-vignette" id="hero-vignette"></div>
+          <div class="hero-grade"></div>
+        </div>
+
+        <div class="hero-content" id="hero-content">
+          <img class="hero-logo" id="hero-logo" src="/stj-logo.png" alt="Sverige Tillber Jesus" />
+          <p class="hero-subtitle" id="hero-subtitle">Upptäck vår kollektion från Sverige Tillber Jesus</p>
+          <button class="discover-button" id="discover-button" type="button">
+            Shoppa nu
+            <span class="discover-circle" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. PRODUKTKARUSELL — 5 produkter, sedan logotyp-avslöjning
+         ============================================================ -->
+    <section class="awards-section" id="produkter">
+      <div class="awards-grid" id="awards-grid">
+
+        <a class="product-card" href="/produkt.html?slug=stj-t-shirt">
+          <div class="product-image">
+            <img src="/tshirt.webp" alt="STJ T-shirt — benvit med logotyp på bröstet" loading="lazy" />
+          </div>
+          <h3 class="product-name">STJ T-shirt</h3>
+          <p class="product-price">299 kr</p>
+        </a>
+
+        <a class="product-card" href="/produkt.html?slug=stj-sweatshirt">
+          <div class="product-image">
+            <img src="/sweatshirt.webp" alt="STJ Sweatshirt — benvit med stor logotyp" loading="lazy" />
+          </div>
+          <h3 class="product-name">STJ Sweatshirt</h3>
+          <p class="product-price">499 kr</p>
+        </a>
+
+        <a class="product-card" href="/produkt.html?slug=stj-hoodie">
+          <div class="product-image">
+            <img src="/hoodie.webp" alt="STJ Hoodie — benvit med logotyp på bröstet" loading="lazy" />
+          </div>
+          <h3 class="product-name">STJ Hoodie</h3>
+          <p class="product-price">549 kr</p>
+        </a>
+
+        <a class="product-card" href="/produkt.html?slug=stj-keps">
+          <div class="product-image">
+            <img src="/keps.webp" alt="STJ Keps — svart med vit logotyp" loading="lazy" />
+          </div>
+          <h3 class="product-name">STJ Keps</h3>
+          <p class="product-price">249 kr</p>
+        </a>
+
+        <a class="product-card" href="/produkt.html?slug=stj-tygkasse">
+          <div class="product-image">
+            <img src="/tote.webp" alt="STJ Tygkasse — naturvit med stor logotyp" loading="lazy" />
+          </div>
+          <h3 class="product-name">STJ Tygkasse</h3>
+          <p class="product-price">149 kr</p>
+        </a>
+
+      </div>
+
+      <!-- Avslöjning: helskärmsbild på STJ-merchen -->
+      <div class="video-scaling-wrapper" id="video-scaling-wrapper">
+        <div class="reveal-inner">
+          <img class="reveal-image" src="/modell-man.webp" alt="STJ T-shirt buren av modell" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. TVÅKOLUMNS STATS & BUDSKAP
+         ============================================================ -->
+    <section class="stats-section" id="om-oss">
+      <div class="stats-left">
+        <h2 class="stats-left-heading" data-fade-slide-in>Vårt knivskarpa fokus är Jesus</h2>
+        <div class="stats-left-image" data-fade-slide-in>
+          <img src="/modell.webp" alt="STJ T-shirt buren på stan" loading="lazy" />
+        </div>
+        <div class="stats-left-copy">
+          <p data-fade-slide-in>Vi tror att det som är i centrum av staden definierar staden. Därför samlas vi i Kungsträdgården för att lyfta upp namnet Jesus.</p>
+          <p data-fade-slide-in>Visionen är att samla Guds folk från hela Sverige — över generations- och samfundsgränser — i gemensam lovsång och tillbedjan.</p>
+          <p data-fade-slide-in>När du bär vår merch sprider du budskapet, och varje krona går till att göra dagen möjlig.</p>
+        </div>
+      </div>
+
+      <div class="stats-right">
+
+        <div class="stat-card">
+          <div class="stat-number-mask">
+            <div class="stat-number-stack">
+              <h1>9 timmar</h1>
+              <h1 aria-hidden="true">9 timmar</h1>
+            </div>
+          </div>
+          <p class="stat-label">Lovsång</p>
+          <p class="stat-description">Nio timmar av tillbedjan inför Guds ansikte — för att Han är värdig.</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number-mask">
+            <div class="stat-number-stack">
+              <h1>8 augusti</h1>
+              <h1 aria-hidden="true">8 augusti</h1>
+            </div>
+          </div>
+          <p class="stat-label">Kungsträdgården, Stockholm</p>
+          <p class="stat-description">Klockan 13:00–22:00 samlas vi åter i Stockholms hjärta för att tillbe Jesus.</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number-mask">
+            <div class="stat-number-stack">
+              <h1>10 000+</h1>
+              <h1 aria-hidden="true">10 000+</h1>
+            </div>
+          </div>
+          <p class="stat-label">Tillbedjare</p>
+          <p class="stat-description">Förra året samlades mellan 10 000 och 20 000 människor från hela landet.</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number-mask">
+            <div class="stat-number-stack">
+              <h1>Helt gratis</h1>
+              <h1 aria-hidden="true">Helt gratis</h1>
+            </div>
+          </div>
+          <p class="stat-description">Dagen är gratis att delta i och bärs av gåvor. Swisha en gåva till 123 011 70 77 — din generositet gör stor skillnad.</p>
+          <p class="stat-subtext">Sverige Tillber Jesus · Kungsträdgården 2026</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="footer-spacer" id="footer-spacer" aria-hidden="true"></div>
+  </main>
+
+  <!-- ============================================================
+       5. FOOTER — fast avslöjning
+       ============================================================ -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-col">
+      <a href="#" class="footer-signin">Logga in</a>
+      <div class="footer-credits">
+        En dag av tillbedjan<br />
+        Sverige Tillber Jesus<br />
+        Kungsträdgården, Stockholm<br />
+        8 augusti 2026 · 13:00–22:00<br />
+        &copy; Sverige Tillber Jesus 2026
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <nav class="footer-links" aria-label="Sidfot">
+        <a href="https://www.instagram.com/sverigetillberjesus/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.sverigetillberjesus.se/" target="_blank" rel="noopener">Om eventet</a>
+        <a href="#">Returpolicy</a>
+        <a href="#">Integritetspolicy</a>
+        <a href="#">Köpvillkor</a>
+      </nav>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-newsletter-header">Nyhetsbrev</h3>
+      <p class="footer-newsletter-description">Gå med i vår lista. Få nyheter om eventet och nya drops först av alla.</p>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <input type="email" name="email" placeholder="Din e-post" aria-label="E-postadress" required />
+        <button type="submit">Prenumerera</button>
+      </form>
+    </div>
+  </footer>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      /* ==========================================================
+         DOM-referenser
+         ========================================================== */
+      var heroSection    = document.getElementById('hero');
+      var heroTilt       = document.getElementById('hero-tilt');
+      var heroVignette   = document.getElementById('hero-vignette');
+      var heroContent    = document.getElementById('hero-content');
+      var discoverButton = document.getElementById('discover-button');
+
+      var awardsSection  = document.getElementById('produkter');
+      var awardsGrid     = document.getElementById('awards-grid');
+      var scalingWrapper = document.getElementById('video-scaling-wrapper');
+
+      var footer         = document.getElementById('site-footer');
+      var footerSpacer   = document.getElementById('footer-spacer');
+      var newsletterForm = document.getElementById('newsletter-form');
+
+      /* ==========================================================
+         Lenis smooth scroll — kör på GSAP:s ticker så Lenis och
+         ScrollTrigger delar en och samma klocka.
+         ========================================================== */
+      var lenis = null;
+      if (!prefersReducedMotion) {
+        lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      /* ==========================================================
+         MUSFÖLJANDE HERO
+         mousemove skriver bara normaliserade mål (-1…1),
+         gsap.quickTo jagar målen (lerp), allt animerat är
+         transform / CSS-variabler → ingen layout thrashing.
+         ========================================================== */
+      var MAX_TILT = 14;
+      var CONTENT_SHIFT_X = 22;
+      var CONTENT_SHIFT_Y = 14;
+
+      if (!prefersReducedMotion && !isTouch) {
+        var tiltX = gsap.quickTo(heroTilt, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+        var tiltY = gsap.quickTo(heroTilt, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+        var contentX = gsap.quickTo(heroContent, 'x', { duration: 1.1, ease: 'power3.out' });
+        var contentY = gsap.quickTo(heroContent, 'y', { duration: 1.1, ease: 'power3.out' });
+
+        var vigTarget = { x: 50, y: 50 };
+        var vigCurrent = { x: 50, y: 50 };
+
+        gsap.set(heroTilt, { scale: 1.12, transformPerspective: 1200 });
+
+        heroSection.addEventListener('mousemove', function (e) {
+          var rect = heroSection.getBoundingClientRect();
+          var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+          tiltY(nx * MAX_TILT);
+          tiltX(-ny * MAX_TILT);
+
+          contentX(-nx * CONTENT_SHIFT_X);
+          contentY(-ny * CONTENT_SHIFT_Y);
+
+          vigTarget.x = 50 + nx * 32;
+          vigTarget.y = 50 + ny * 32;
+        });
+
+        heroSection.addEventListener('mouseleave', function () {
+          tiltX(0); tiltY(0);
+          contentX(0); contentY(0);
+          vigTarget.x = 50; vigTarget.y = 50;
+        });
+
+        gsap.ticker.add(function () {
+          vigCurrent.x += (vigTarget.x - vigCurrent.x) * 0.08;
+          vigCurrent.y += (vigTarget.y - vigCurrent.y) * 0.08;
+          heroVignette.style.setProperty('--vx', vigCurrent.x.toFixed(2) + '%');
+          heroVignette.style.setProperty('--vy', vigCurrent.y.toFixed(2) + '%');
+        });
+
+        /* Magnetisk UPPTÄCK-knapp */
+        var magnetX = gsap.quickTo(discoverButton, 'x', { duration: 0.5, ease: 'power3.out' });
+        var magnetY = gsap.quickTo(discoverButton, 'y', { duration: 0.5, ease: 'power3.out' });
+        var MAGNET_RADIUS = 120;
+
+        window.addEventListener('mousemove', function (e) {
+          var r = discoverButton.getBoundingClientRect();
+          var cx = r.left + r.width / 2;
+          var cy = r.top + r.height / 2;
+          var dx = e.clientX - cx;
+          var dy = e.clientY - cy;
+          var dist = Math.hypot(dx, dy);
+          if (dist < MAGNET_RADIUS) {
+            var pull = 1 - dist / MAGNET_RADIUS;
+            magnetX(dx * 0.35 * pull);
+            magnetY(dy * 0.35 * pull);
+          } else {
+            magnetX(0);
+            magnetY(0);
+          }
+        }, { passive: true });
+      }
+
+      /* Touch-fallback: mjuk scroll-parallax istället för tilt */
+      if (!prefersReducedMotion && isTouch) {
+        gsap.to(heroTilt, {
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+
+      /* Hero-entré: logotypen stiger, undertext och knapp tonas in */
+      function playHeroEntrance() {
+        var heroLogo = document.getElementById('hero-logo');
+        if (prefersReducedMotion) {
+          heroLogo.style.opacity = '1';
+          heroLogo.style.transform = 'none';
+          discoverButton.style.opacity = '1';
+          document.getElementById('hero-subtitle').style.opacity = '1';
+          return;
+        }
+        gsap.to(heroLogo, {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          ease: 'power4.out',
+          delay: 0.15
+        });
+        gsap.to('#hero-subtitle', {
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power2.out',
+          delay: 0.55
+        });
+        gsap.to(discoverButton, {
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power2.out',
+          delay: 0.7
+        });
+      }
+
+      /* ==========================================================
+         Produkter: fäst sektion → horisontell scroll →
+         symmetrisk avslöjning av logotypen (svart botten)
+         ========================================================== */
+      function horizontalDistance() {
+        return Math.max(0, awardsGrid.scrollWidth - window.innerWidth);
+      }
+
+      var awardsTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: awardsSection,
+          start: 'top top',
+          end: function () {
+            return '+=' + (horizontalDistance() + window.innerHeight * 1.5);
+          },
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      });
+
+      awardsTimeline.to(awardsGrid, {
+        x: function () { return -horizontalDistance(); },
+        ease: 'none',
+        duration: 1
+      });
+
+      awardsTimeline.to(scalingWrapper, {
+        width: '100%',
+        ease: 'none',
+        duration: 0.75
+      });
+
+      /* Logotypen andas in mjukt när avslöjningen sker */
+      if (!prefersReducedMotion) {
+        awardsTimeline.fromTo('.reveal-image',
+          { scale: 1.18 },
+          { scale: 1, ease: 'none', duration: 0.75 },
+          '<'
+        );
+      }
+
+      /* ==========================================================
+         Stats-animationer
+         ========================================================== */
+      if (!prefersReducedMotion) {
+        gsap.utils.toArray('[data-fade-slide-in]').forEach(function (el, i) {
+          gsap.fromTo(el,
+            { opacity: 0, y: 48 },
+            {
+              opacity: 1, y: 0, duration: 1, delay: i * 0.12, ease: 'power3.out',
+              scrollTrigger: { trigger: '#om-oss', start: 'top 65%', once: true }
+            }
+          );
+        });
+
+        gsap.utils.toArray('.stat-number-stack').forEach(function (stack) {
+          gsap.fromTo(stack,
+            { yPercent: 50 },
+            {
+              yPercent: 0, duration: 1.1, ease: 'power4.out',
+              scrollTrigger: { trigger: stack, start: 'top 80%', once: true }
+            }
+          );
+        });
+      }
+
+      /* ==========================================================
+         Footer-spacer
+         ========================================================== */
+      function setFooterSpacer() {
+        footerSpacer.style.height = footer.offsetHeight + 'px';
+      }
+
+      /* ==========================================================
+         SHOPPA NU → till butikssidan
+         ========================================================== */
+      discoverButton.addEventListener('click', function () {
+        window.location.href = '/butik.html';
+      });
+
+      /* ==========================================================
+         Nyhetsbrev
+         ========================================================== */
+      newsletterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Du är med på listan. Välkommen!');
+        newsletterForm.reset();
+      });
+
+      /* ==========================================================
+         Resize
+         ========================================================== */
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          setFooterSpacer();
+          ScrollTrigger.refresh();
+        }, 150);
+      });
+
+      /* ==========================================================
+         Autoplay-kick: vissa webbläsare pausar trots autoplay+muted.
+         Vi försöker spela direkt, vid första interaktion och när
+         fliken blir synlig igen.
+         ========================================================== */
+      var heroVideoEl = document.getElementById('hero-video');
+      function tryPlayHero() {
+        if (!heroVideoEl) return;
+        var p = heroVideoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+      tryPlayHero();
+      heroVideoEl.addEventListener('loadeddata', tryPlayHero);
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, tryPlayHero, { once: true, passive: true });
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) tryPlayHero();
+      });
+
+      /* ==========================================================
+         Header-platta: tonas in när hero-sektionen scrollats förbi
+         så att logotypen inte flyter ovanpå innehållet.
+         ========================================================== */
+      var headerBackdrop = document.getElementById('header-backdrop');
+      function updateHeaderBackdrop() {
+        headerBackdrop.classList.toggle(
+          'visible',
+          window.scrollY > window.innerHeight - 120
+        );
+      }
+      window.addEventListener('scroll', updateHeaderBackdrop, { passive: true });
+      updateHeaderBackdrop();
+
+      /* ==========================================================
+         Init när typsnitten laddats (korrekta mått)
+         ========================================================== */
+      function init() {
+        setFooterSpacer();
+        ScrollTrigger.refresh();
+        playHeroEntrance();
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(init);
+      } else {
+        window.addEventListener('load', init);
+      }
+    })();
+  </script>
+</body>
+</html>
